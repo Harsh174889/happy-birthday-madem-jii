@@ -1,0 +1,261 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Birthday Surprise for Madam jii</title>  
+    <style>  
+        :root {  
+            --bg-color: #0d0208;  
+            --accent-color: #ff2d55;  
+            --text-color: #ffffff;  
+            --light-gold: #ffd700;  
+        }  
+        
+        body {  
+            margin: 0;  
+            padding: 0;  
+            background-color: var(--bg-color);  
+            color: var(--text-color);  
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+            display: flex;  
+            justify-content: center;  
+            align-items: center;  
+            min-height: 100vh;  
+            overflow-x: hidden;  
+            text-align: center;  
+            transition: background-color 1.5s ease;  
+        }  
+
+        /* BACKGROUND HEARTS */  
+        #bg-hearts-container {  
+            position: fixed;  
+            top: 0; left: 0; width: 100%; height: 100%;  
+            pointer-events: none; z-index: 1;  
+        }  
+
+        .floating-heart {  
+            position: absolute; bottom: -20px;  
+            color: var(--accent-color); 
+            opacity: 0;
+            animation: floatUpLinear 8s linear forwards;  
+        }  
+
+        @keyframes floatUpLinear {  
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }  
+            15% { opacity: 0.7; }  
+            85% { opacity: 0.7; }  
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }  
+        }  
+
+        /* LIGHTS SECTION */  
+        .lights-container {  
+            position: fixed;  
+            top: 20px; width: 100%;  
+            display: flex; justify-content: space-around;  
+            opacity: 0; transition: opacity 1s ease;  
+            z-index: 100;  
+        }  
+
+        .light {  
+            width: 12px; height: 12px; border-radius: 50%;  
+            background: var(--light-gold);  
+            box-shadow: 0 0 15px var(--light-gold), 0 0 30px var(--light-gold);  
+            animation: blink 1s infinite alternate;  
+        }  
+
+        @keyframes blink { from { opacity: 0.4; } to { opacity: 1; } }  
+
+        /* CONTAINER STYLING */  
+        .container {  
+            position: relative; z-index: 10; padding: 30px;  
+            background: rgba(255, 255, 255, 0.05);  
+            backdrop-filter: blur(15px); border-radius: 15px;  
+            border: 1px solid rgba(255, 255, 255, 0.1);  
+            max-width: 400px;  
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);  
+        }  
+
+        button {  
+            background-color: var(--accent-color);  
+            color: white; border: none; padding: 12px 28px;  
+            border-radius: 25px; cursor: pointer; font-weight: bold;  
+            transition: 0.3s; margin-top: 15px;  
+        }  
+
+        button:hover { transform: scale(1.05); }  
+        .hidden { display: none; }  
+
+        /* PERSONAL LINES STYLE */
+        .personal-lines {
+            font-style: italic; font-size: 1.1rem; color: #ffdae0; text-align: left;
+        }
+        .personal-lines p { margin-bottom: 12px; line-height: 1.4; }
+
+        /* GALLERY SECTION */  
+        .gallery-container {  
+            position: relative; z-index: 10;  
+            max-width: 900px; padding: 20px;  
+        }  
+
+        .gallery-grid {  
+            display: grid; grid-template-columns: repeat(3, 1fr);  
+            gap: 15px; margin-top: 20px;  
+        }  
+
+        .memory-card {  
+            position: relative; overflow: hidden; border-radius: 10px;  
+            aspect-ratio: 1/1; background: #222;  
+        }  
+
+        .memory-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }  
+        .memory-card:hover img { transform: scale(1.1); filter: brightness(40%); }  
+
+        .overlay-text {  
+            position: absolute; top: 50%; left: 50%;  
+            transform: translate(-50%, -50%); width: 80%;  
+            opacity: 0; transition: 0.3s; pointer-events: none;  
+            font-size: 0.85rem;  
+        }  
+
+        .memory-card:hover .overlay-text { opacity: 1; }  
+
+        .balloon {  
+            position: absolute; bottom: -100px; width: 30px; height: 40px;  
+            border-radius: 50%; animation: floatUp 5s linear forwards; z-index: 5;  
+        }  
+        @keyframes floatUp { to { transform: translateY(-120vh); } }  
+    </style>  
+</head>  
+<body>  
+    
+<audio id="birthday-music" loop>  
+    <source src="ishqkavechadya.mp3" type="audio/mpeg">  
+</audio>  
+
+<div id="bg-hearts-container"></div>  
+<div class="lights-container" id="fairy-lights"></div>  
+
+<div id="step-1" class="container">  
+    <h1>It's Your Special Day</h1>  
+    <button onclick="nextStep(2)">NEXT</button>  
+</div>  
+
+<div id="step-2" class="container hidden">  
+    <h1>Have a look at it Madam jii</h1>  
+    <button onclick="nextStep(3)">NEXT</button>  
+</div>  
+
+<div id="step-3" class="container hidden">  
+    <h1>The Stage is Set...</h1>  
+    <button onclick="turnOnLights()">TURN ON LIGHTS</button>  
+</div>  
+
+<div id="step-4" class="container hidden">  
+    <h1>Music makes it better...</h1>  
+    <button onclick="playMusic()">PLAY MUSIC</button>  
+</div>  
+
+<div id="step-5" class="container hidden">  
+    <h1>Let the colors fly!</h1>  
+    <button onclick="releaseBalloons()">FLY BALLOONS</button>  
+</div>  
+
+<div id="step-6" class="container hidden">  
+    <h1 style="color: var(--accent-color);">Madam jii🤍🥰</h1>  
+    <p style="line-height: 1.6; font-size: 1.1rem; white-space: pre-line;">  
+        Happy Birthday Madam ji 🎉  
+
+        Aapse milne ke baad main kaafi change hua hoon. Aapki guidance aur support se maine bahut kuch seekha hai. Aapne hamesha meri care ki aur mujhe sahi direction dikhayi.  
+
+        Bhagwan kare aap hamesha khush raho 😊  
+        Once again, Happy Birthday Madam ji 🎂  
+    </p>  
+    <button onclick="nextStep(65)">KUCH KHAS BAATEIN</button>  
+</div>  
+
+<div id="step-65" class="container hidden">
+    <h1 style="color: var(--accent-color);">Sirf Aapke Liye...</h1>
+    <div class="personal-lines">
+        <p>✨ "Madam jii aapki voice bhut achi hai."</p>
+        <p>✨ "Madam jii aapki smile sach main bhut cute lagti hai."</p>
+        <p>✨ "Madam jii aap pink suit main bhut cute lagte ho."</p>
+        <p>✨ "Dusro ka to pta nhi but mere liye aap bhut supportive ho specially office time pr."</p>
+        <p>✨ "Jo aap kabhi kabhi chote bache ke jaise behave krne lag jaate ho mujko aapka vo behaviour sabse jyada pasand hai."</p>
+    </div>
+    <button onclick="nextStep(7)">OUR MEMORIES</button>
+</div>
+
+<div id="step-7" class="gallery-container hidden">  
+    <h1 style="color: var(--accent-color); font-family: cursive; font-size: 2.5rem;">Moments in Time</h1>  
+    <div class="gallery-grid">  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\welhelmus-dengi-jauwzLweYFU-unsplash.jpg"><div class="overlay-text">"You are beautiful"</div></div>  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\bert-b-b6f7WaA-NZk-unsplash.jpg"><div class="overlay-text">"Your smile is magic"</div></div>  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\florian-schneider-799KfBloSFQ-unsplash.jpg"><div class="overlay-text">"Forever together"</div></div>  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\kevin-bhagat-10tOJa4APL8-unsplash.jpg"><div class="overlay-text">"sweet moments"</div></div>  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\modern-car-driving-city (1).jpg"><div class="overlay-text">"Best day ever"</div></div>  
+        <div class="memory-card"><img src="C:\Users\Welcome\Desktop\slid 2\puscas-adryan-HoRJP-w8AuQ-unsplash.jpg"><div class="overlay-text">"Happy Birthday! ❤️"</div></div>  
+    </div>  
+</div>  
+
+<script>  
+    const music = document.getElementById('birthday-music');  
+
+    function nextStep(step) {  
+        document.querySelectorAll('.container, .gallery-container').forEach(c => c.classList.add('hidden'));  
+        const nextEl = document.getElementById(`step-${step}`);
+        if(nextEl) nextEl.classList.remove('hidden');  
+        if(step === 7) document.body.style.overflow = 'auto';  
+    }  
+
+    function turnOnLights() {  
+        document.body.style.backgroundColor = "#001f3f";   
+        document.getElementById('fairy-lights').style.opacity = '1';  
+        setTimeout(() => nextStep(4), 1200);  
+    }  
+
+    function playMusic() {  
+        music.play();  
+        nextStep(5);  
+    }  
+
+    function releaseBalloons() {  
+        const colors = ['#ff2d55', '#ffd700', '#00f2ff', '#70ff00', '#ff00f2'];  
+        for (let i = 0; i < 30; i++) {  
+            setTimeout(() => {  
+                const b = document.createElement('div');  
+                b.className = 'balloon';  
+                b.style.left = Math.random() * 100 + 'vw';  
+                b.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];  
+                b.style.animationDuration = (Math.random() * 2 + 3) + 's';  
+                document.body.appendChild(b);  
+            }, i * 100);  
+        }  
+        setTimeout(() => nextStep(6), 1500);  
+    }  
+
+    setInterval(() => {  
+        const container = document.getElementById('bg-hearts-container');
+        if(container) {
+            const heart = document.createElement('div');  
+            heart.className = 'floating-heart';  
+            heart.innerHTML = '❤️';  
+            heart.style.left = Math.random() * 100 + 'vw';  
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';  
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';  
+            container.appendChild(heart);  
+            setTimeout(() => heart.remove(), 10000);  
+        }
+    }, 150); 
+
+    const lightsContainer = document.getElementById('fairy-lights');  
+    for (let i = 0; i < 15; i++) {  
+        const light = document.createElement('div');  
+        light.className = 'light';  
+        light.style.animationDelay = (Math.random() * 2) + 's';  
+        lightsContainer.appendChild(light);  
+    }  
+</script>
+
+</body>  
+</html>
